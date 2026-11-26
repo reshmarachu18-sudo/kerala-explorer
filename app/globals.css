@@ -1,0 +1,570 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-manrope: var(--font-manrope), sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+body {
+  background: white;
+  color: var(--foreground);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Smooth scroll ── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Selection ── */
+::selection {
+  background: #A27C45;
+  color: white;
+}
+
+/* ── Focus rings ── */
+:focus-visible {
+  outline: 2px solid #A27C45;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Hide scrollbar ── */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ══════════════════════════════════════════
+   HERO — Forest background slow zoom
+══════════════════════════════════════════ */
+@keyframes forestZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.12);
+  }
+}
+
+.hero-forest-zoom {
+  animation: forestZoom 22s ease-in-out infinite alternate;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ══════════════════════════════════════════
+   HERO — Drifting mist layers
+══════════════════════════════════════════ */
+@keyframes mistDrift1 {
+  0% {
+    transform: translateX(-4%) scaleY(1);
+    opacity: 0.18;
+  }
+
+  50% {
+    transform: translateX(2%) scaleY(1.05);
+    opacity: 0.26;
+  }
+
+  100% {
+    transform: translateX(-4%) scaleY(1);
+    opacity: 0.18;
+  }
+}
+
+@keyframes mistDrift2 {
+  0% {
+    transform: translateX(3%) scaleY(1);
+    opacity: 0.12;
+  }
+
+  50% {
+    transform: translateX(-2%) scaleY(1.03);
+    opacity: 0.20;
+  }
+
+  100% {
+    transform: translateX(3%) scaleY(1);
+    opacity: 0.12;
+  }
+}
+
+.hero-mist-1 {
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.00) 40%,
+      rgba(255, 255, 255, 0.04) 70%,
+      rgba(255, 255, 255, 0.00) 100%);
+  animation: mistDrift1 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-mist-2 {
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0.00) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.00) 100%);
+  animation: mistDrift2 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ══════════════════════════════════════════
+   Marquee ticker
+══════════════════════════════════════════ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* ══════════════════════════════════════════
+   Ping (decorative elements)
+══════════════════════════════════════════ */
+@keyframes ping {
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ping {
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ══════════════════════════════════════════
+   Video fade-in
+══════════════════════════════════════════ */
+
+@keyframes videoFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.video-fade {
+  animation: videoFade 1.5s ease-in-out;
+}
+
+/* ══════════════════════════════════════════
+   Raven Hero Reveal Animation
+══════════════════════════════════════════ */
+@keyframes ravenFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: ravenFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ══════════════════════════════════════════
+   Kerala Hero Living Forest Animations
+══════════════════════════════════════════ */
+@keyframes godRaysPulse {
+
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1) rotate(-2deg);
+  }
+
+  50% {
+    opacity: 0.58;
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+
+.animate-god-rays {
+  animation: godRaysPulse 12s ease-in-out infinite alternate;
+  transform-origin: 52% 0%;
+  will-change: transform, opacity;
+}
+
+@keyframes goldGlint {
+
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+
+  88% {
+    opacity: 0.95;
+    transform: scale(1.3) rotate(45deg);
+  }
+
+  94% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(90deg);
+  }
+}
+
+.animate-gold-glint {
+  animation: goldGlint 6s ease-in-out infinite;
+}
+
+@keyframes titleEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+    letter-spacing: 0.12em;
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.22em;
+    filter: blur(0);
+  }
+}
+
+.animate-title-entrance {
+  animation: titleEntrance 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-160px) translateX(35px);
+    opacity: 0;
+  }
+}
+
+.kerala-feature-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.kerala-feature-layer.is-active {
+  opacity: 1;
+}
+
+.kerala-feature-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  transition: transform 8s ease-out;
+}
+
+.kerala-feature-layer.is-active .kerala-feature-image {
+  transform: scale(1.07);
+}
+
+/* Final cinematic overlay */
+
+.hero-final-overlay {
+  animation: finalOverlay 1.8s ease-out both;
+}
+
+@keyframes finalOverlay {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Explore text animation */
+
+.hero-explore-text {
+  animation: exploreReveal 1.5s ease-out both;
+  animation-delay: 0.3s;
+}
+
+@keyframes exploreReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    letter-spacing: 0.8em;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.5em;
+  }
+}
+
+/* God's Own Country heading animation */
+
+.hero-country-text {
+  animation: countryReveal 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.8s;
+}
+
+@keyframes countryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    filter: blur(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-final-overlay,
+  .hero-explore-text,
+  .hero-country-text {
+    animation: none;
+  }
+}
+
+/* =========================================
+   CINEMATIC TRANSPARENT WINDOW OPENING
+========================================= */
+
+.hero-window-container {
+  perspective: 1800px;
+  perspective-origin: center center;
+  overflow: hidden;
+}
+
+/* Transparent glass panels */
+
+.hero-glass-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(255, 255, 255, 0.08));
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    inset 0 0 35px rgba(255, 255, 255, 0.06),
+    0 0 30px rgba(0, 0, 0, 0.12);
+
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Left window */
+
+.hero-window-left {
+  left: 0;
+  transform-origin: left center;
+
+  animation: openLeftWindow 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.5s forwards;
+}
+
+/* Right window */
+
+.hero-window-right {
+  right: 0;
+  transform-origin: right center;
+
+  animation: openRightWindow 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.5s forwards;
+}
+
+/* Realistic glass reflections */
+
+.hero-glass-reflection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  background: linear-gradient(125deg,
+      transparent 15%,
+      rgba(255, 255, 255, 0.1) 25%,
+      transparent 35%,
+      transparent 55%,
+      rgba(255, 255, 255, 0.05) 65%,
+      transparent 75%);
+}
+
+/* Minimal premium window handles */
+
+.hero-window-handle {
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 55px;
+  border-radius: 5px;
+
+  background: linear-gradient(90deg,
+      #79603b,
+      #e8c37e,
+      #a27c45);
+
+  transform: translateY(-50%);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-handle-left {
+  right: 18px;
+}
+
+.hero-handle-right {
+  left: 18px;
+}
+
+/* Left window opening animation */
+
+@keyframes openLeftWindow {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotateY(-110deg);
+    opacity: 0;
+  }
+}
+
+/* Right window opening animation */
+
+@keyframes openRightWindow {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotateY(110deg);
+    opacity: 0;
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 768px) {
+  .hero-window-container {
+    perspective: 1000px;
+  }
+
+  .hero-window-handle {
+    width: 3px;
+    height: 35px;
+  }
+
+  .hero-handle-left {
+    right: 10px;
+  }
+
+  .hero-handle-right {
+    left: 10px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-window-left,
+  .hero-window-right {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Hero Video Location Name Animation */
+
+@keyframes heroLocationReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-location-reveal {
+  animation: heroLocationReveal 0.35s ease-out both;
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-location-reveal {
+    animation: none;
+  }
+
+  #home h1 {
+    transition: none;
+  }
+}
