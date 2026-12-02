@@ -167,14 +167,14 @@ export default function Hero() {
         autoPlay
         muted
         playsInline
-        preload="metadata"
-        poster="/munnar2.jpg"
+        preload="auto"
+        poster="/hero-poster.webp"
         disablePictureInPicture
         disableRemotePlayback
         onTimeUpdate={handleTimeUpdate}
         onSeeking={handleTimeUpdate}
         onEnded={handleVideoEnd}
-        className="absolute inset-0 block h-full w-full object-cover object-[center_42%] md:object-center"
+        className="relative z-[1] block h-full w-full object-cover object-[center_42%] md:object-center"
       >
         <source
           src="/first-hd.mp4"
