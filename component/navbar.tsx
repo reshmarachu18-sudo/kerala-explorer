@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -30,6 +30,18 @@ export default function Navbar() {
     (href !== "/" && pathName.startsWith(href + "/"));
 
  const router = useRouter(); 
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
 const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
 
@@ -60,7 +72,7 @@ const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
           placeholder:text-gray-400
           outline-none
           focus:ring-2 focus:ring-[#A27C45]/30
-          lg:w-44 xl:w-52
+          lg:w-36 xl:w-52
         "
       />
 
@@ -84,12 +96,12 @@ const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full bg-white/95 shadow-sm backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-5 lg:px-6">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 lg:gap-4 lg:px-6 lg:py-5">
 
         {/* Logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center gap-2.5 sm:gap-3"
           onClick={() => setMobileOpen(false)}
         >
           <Image
@@ -98,22 +110,22 @@ const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
             width={45}
             height={45}
             priority
-            className="h-10 w-10 object-contain"
+            className="h-9 w-9 object-contain sm:h-10 sm:w-10"
           />
 
           <div className="flex flex-col leading-tight">
-            <span className="text-xl font-extrabold tracking-wide text-[#152B48]">
+            <span className="text-lg font-extrabold tracking-wide text-[#152B48] sm:text-xl">
               KERALA
             </span>
 
-            <span className="text-[10px] font-bold tracking-[2px] text-[#A27C45]">
+            <span className="text-[9px] font-bold tracking-[2px] text-[#A27C45] sm:text-[10px]">
               EXPLORER
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-4 xl:gap-6 lg:flex">
+        <div className="hidden items-center gap-3.5 lg:flex xl:gap-6">
 
           {/* Navigation Links */}
           {navLinks.map((link) => {
@@ -178,24 +190,30 @@ const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
           </Show>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          className="rounded-lg p-2 text-[#152B48] transition-colors hover:bg-[#A27C45]/10 lg:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-        >
-          {mobileOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        {/* Mobile Account & Menu Toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
+
+          <button
+            type="button"
+            className="rounded-lg p-2 text-[#152B48] transition-colors hover:bg-[#A27C45]/10"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+          >
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Navigation */}
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-gray-100 bg-white px-6 py-6 shadow-lg lg:hidden"
+          className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-gray-100 bg-white px-5 py-5 shadow-lg sm:px-6 sm:py-6 lg:hidden"
         >
           <div className="flex flex-col gap-5">
 

@@ -45,7 +45,7 @@ function CounterItem({
 }) {
   return (
     <div className="text-left">
-      <div className="whitespace-nowrap font-serif text-[38px] font-normal leading-none tracking-tight text-[#A27C45] tabular-nums lg:text-[44px]">
+      <div className="whitespace-nowrap font-serif text-[clamp(1.85rem,5.5vw,2.75rem)] font-normal leading-none tracking-tight text-[#A27C45] tabular-nums">
 
         <AnimatedCounter
           end={value}
@@ -86,10 +86,12 @@ export default function HeroTwo() {
 
     if (reducedMotion) return;
 
-    const context = gsap.context(() => {
-      /* IMAGE REVEAL ANIMATION */
+    const isDesktopViewport = window.matchMedia("(min-width: 768px)").matches;
 
-      if (imageRef.current) {
+    const context = gsap.context(() => {
+      /* IMAGE REVEAL ANIMATION (skip heavy clip-path paint on mobile) */
+
+      if (imageRef.current && isDesktopViewport) {
         gsap.fromTo(
           imageRef.current,
           {
@@ -111,9 +113,9 @@ export default function HeroTwo() {
         );
       }
 
-      /* CINEMATIC IMAGE ZOOM */
+      /* CINEMATIC IMAGE ZOOM (desktop only for smoother mobile scrolling) */
 
-      if (imageInnerRef.current) {
+      if (imageInnerRef.current && isDesktopViewport) {
         gsap.fromTo(
           imageInnerRef.current,
           {
@@ -186,9 +188,9 @@ export default function HeroTwo() {
       id="discover-kerala"
       className="relative overflow-hidden bg-[#F8F7F2] py-16 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-16">
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
 
           {/* =============================
               LEFT SIDE — CONTENT
@@ -216,7 +218,7 @@ export default function HeroTwo() {
 
             <h2
               data-reveal
-              className="mt-6 font-serif text-[38px] font-normal leading-[1.15] tracking-tight text-[#1B261D] sm:text-[48px] lg:text-[56px]"
+              className="mt-5 font-serif text-[clamp(2rem,6vw,3.5rem)] font-normal leading-[1.15] tracking-tight text-[#1B261D] sm:mt-6"
             >
               Kerala, Where <br />
 

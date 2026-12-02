@@ -4,7 +4,7 @@ import { type ReactNode, Suspense } from "react";
 
 import { ClerkProvider } from "@clerk/nextjs";
 
-import { Poppins, Manrope } from "next/font/google";
+import { Poppins, Manrope, Inter } from "next/font/google";
 
 import Navbar from "@/component/navbar";
 import Footer from "@/component/footer";
@@ -26,9 +26,17 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-kera-inter",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "https://kerala-explorer.vercel.app"
+    process.env.NEXT_PUBLIC_APP_URL || "https://kerala-explorer-rouge.vercel.app"
   ),
   title: "Kerala Explorer",
   description: "Explore the beauty of God's Own Country.",
@@ -42,7 +50,9 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en" data-scroll-behavior="smooth">
-        <body className={`${poppins.variable} ${manrope.variable} font-sans`}>
+        <body
+          className={`${poppins.variable} ${manrope.variable} ${inter.variable} font-sans`}
+        >
           <Suspense fallback={null}>
             <Navbar />
           </Suspense>

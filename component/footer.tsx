@@ -304,44 +304,44 @@ export default function Footer() {
 
               <Link
                 href="/contact"
-                className="transition-colors hover:text-[#A27C45]"
+                className="inline-block py-0.5 transition-colors hover:text-[#A27C45]"
               >
                 Contact
               </Link>
 
               <Link
                 href="/about"
-                className="transition-colors hover:text-[#A27C45]"
+                className="inline-block py-0.5 transition-colors hover:text-[#A27C45]"
               >
                 About Us
               </Link>
 
               <Link
                 href="/privacy-policy"
-                className="transition-colors hover:text-[#A27C45]"
+                className="inline-block py-0.5 transition-colors hover:text-[#A27C45]"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 href="/terms"
-                className="transition-colors hover:text-[#A27C45]"
+                className="inline-block py-0.5 transition-colors hover:text-[#A27C45]"
               >
                 Terms of Use
               </Link>
 
             </div>
 
-             <p className="text-xs text-gray-400">
-  © 2026 Kerala Explorer. All rights reserved.
-</p>
+            <p className="text-xs text-gray-400">
+              © 2026 Kerala Explorer. All rights reserved.
+            </p>
 
           </div>
 
           {/* Bottom Right Text */}
-          <p className="text-xs text-gray-400">
-  © 2026 Kerala Explorer. All rights reserved.
-</p>
+          <p className="hidden text-xs text-gray-400 md:block">
+            God&apos;s Own Country · Travel Guide
+          </p>
         </div>
       </div>
 

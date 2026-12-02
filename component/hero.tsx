@@ -145,7 +145,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate h-[100svh] w-full overflow-hidden bg-black"
+      className="relative isolate mt-[68px] h-[clamp(300px,60vw,520px)] w-full overflow-hidden bg-black sm:mt-[72px] sm:h-[clamp(320px,64svh,560px)] md:mt-0 md:h-[clamp(520px,68svh,760px)] lg:h-[100svh] lg:min-h-[600px]"
     >
       {/* Full HD Cinematic Background Video */}
       <video
@@ -153,13 +153,14 @@ export default function Hero() {
         autoPlay
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
+        poster="/munnar2.jpg"
         disablePictureInPicture
         disableRemotePlayback
         onTimeUpdate={handleTimeUpdate}
         onSeeking={handleTimeUpdate}
         onEnded={handleVideoEnd}
-        className="absolute inset-0 block h-full w-full object-cover object-center"
+        className="absolute inset-0 block h-full w-full object-cover object-[center_42%] md:object-center"
       >
         <source
           src="/first-hd.mp4"
@@ -169,21 +170,21 @@ export default function Hero() {
 
       {/* Subtle Bottom Gradient */}
       <div
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-transparent"
       />
 
       {/* Animated Location Names */}
       {!showTitle && currentLocation && (
         <div
           key={currentLocation}
-          className="hero-location-reveal pointer-events-none absolute bottom-10 left-6 z-20 sm:bottom-12 sm:left-10 md:bottom-16 md:left-16 lg:left-20"
+          className="hero-location-reveal pointer-events-none absolute bottom-5 left-4 right-4 z-20 sm:bottom-10 sm:left-10 md:bottom-14 md:left-16 lg:left-20"
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             {/* Location Icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#e8c37e"
@@ -191,25 +192,24 @@ export default function Hero() {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
+              className="h-5 w-5 shrink-0 sm:h-[22px] sm:w-[22px]"
             >
               <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
 
             {/* Location Name */}
-            <span className="text-[16px] font-medium tracking-[0.08em] text-white drop-shadow-lg sm:text-[18px] md:text-[22px] lg:text-[26px]">
+            <span className="truncate text-[15px] font-medium tracking-[0.06em] text-white drop-shadow-lg sm:text-[18px] sm:tracking-[0.08em] md:text-[22px] lg:text-[26px]">
               {currentLocation}
             </span>
           </div>
-
-
         </div>
       )}
 
       {/* Left-side gradient for title readability */}
       <div
-        className={`pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/50 via-black/10 to-transparent ${showTitle
-          ? "opacity-100 transition-opacity duration-700"
+        className={`pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent ${showTitle
+          ? "opacity-100 transition-opacity duration-700 motion-reduce:transition-none"
           : "opacity-0"
           }`}
       />
@@ -217,11 +217,11 @@ export default function Hero() {
       {/* Final Cinematic Title */}
       <div
         aria-hidden={!showTitle}
-        className="pointer-events-none absolute inset-0 z-20 flex items-end pb-[18svh] pl-6 pr-4 sm:pl-10 md:items-center md:pb-0 md:pl-16 lg:pl-20 xl:pl-28"
+        className="pointer-events-none absolute inset-0 z-20 flex items-end pb-8 pl-4 pr-4 sm:pb-12 sm:pl-10 md:pb-16 md:pl-16 lg:items-center lg:pb-0 lg:pl-20 xl:pl-28"
       >
-        <div className="w-[65%] md:w-[52%] lg:w-[50%]">
+        <div className="w-full max-w-[92%] sm:max-w-[78%] md:max-w-[58%] lg:max-w-[52%]">
           <h1
-            className={`font-serif text-[36px] font-normal leading-[1.08] tracking-[0.04em] text-[#e8c37e] drop-shadow-[0_4px_15px_rgba(0,0,0,0.5)] sm:text-[48px] md:text-[58px] lg:text-[72px] xl:text-[85px] ${showTitle
+            className={`font-serif text-[clamp(1.85rem,6.8vw,5.3rem)] font-normal leading-[1.08] tracking-[0.04em] text-[#e8c37e] drop-shadow-[0_4px_15px_rgba(0,0,0,0.5)] ${showTitle
               ? "translate-y-0 opacity-100 blur-0 transition-all duration-700 ease-out motion-reduce:transition-none"
               : "translate-y-6 opacity-0 blur-sm"
               }`}

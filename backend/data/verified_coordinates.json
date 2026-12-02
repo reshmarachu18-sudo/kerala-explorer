@@ -1,0 +1,299 @@
+{
+  "munnar": {
+    "status": "verified",
+    "name": "Munnar",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Munnar, Kerala, India",
+    "matchedLabel": "Munnar, Devikulam, Idukki, Kerala, 685612, India",
+    "latitude": 10.086996,
+    "longitude": 77.060091
+  },
+  "wayanad": {
+    "status": "verified",
+    "name": "Wayanad",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Wayanad, Kerala, India",
+    "matchedLabel": "Wayanad, Kerala, India",
+    "latitude": 11.715129,
+    "longitude": 76.127118
+  },
+  "vagamon": {
+    "status": "verified",
+    "name": "Vagamon",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Vagamon, Kerala, India",
+    "matchedLabel": "Vagamon, Peerumade, Idukki, Kerala, 685503, India",
+    "latitude": 9.688599,
+    "longitude": 76.906855
+  },
+  "ponmudi": {
+    "status": "verified",
+    "name": "Ponmudi",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Ponmudi, Kerala, India",
+    "matchedLabel": "Ponmudi, Nedumangad, Thiruvananthapuram, Kerala, 695551, India",
+    "latitude": 8.76,
+    "longitude": 77.115
+  },
+  "nelliampathy": {
+    "status": "verified",
+    "name": "Nelliampathy",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Nelliampathy, Kerala, India",
+    "matchedLabel": "Nelliampathy Road, Nemmara, Chittur, Palakkad, Kerala, 678508, India",
+    "latitude": 10.593402,
+    "longitude": 76.600031
+  },
+  "ramakkalmedu": {
+    "status": "verified",
+    "name": "Ramakkalmedu",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Ramakkalmedu, Kerala, India",
+    "matchedLabel": "Ramakkalmedu, Combamukku, Chottupara, Udumbanchola, Idukki, Kerala, India",
+    "latitude": 9.803783,
+    "longitude": 77.239653
+  },
+  "alappuzha": {
+    "status": "verified",
+    "name": "Alappuzha",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Alappuzha, Kerala, India",
+    "matchedLabel": "Alappuzha, Kerala, India",
+    "latitude": 9.500342,
+    "longitude": 76.412336
+  },
+  "kumarakom": {
+    "status": "verified",
+    "name": "Kumarakom",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Kumarakom, Kerala, India",
+    "matchedLabel": "Kumarakom, Kottayam, Kerala, 686563, India",
+    "latitude": 9.596054,
+    "longitude": 76.430538
+  },
+  "ashtamudi": {
+    "status": "verified",
+    "name": "Ashtamudi Lake",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Ashtamudi Lake, Kerala, India",
+    "matchedLabel": "Ashtamudi Lake, Thekkumbhagam, Karunagappally, Kollam, Kerala, India",
+    "latitude": 8.947817,
+    "longitude": 76.570275
+  },
+  "munroe-island": {
+    "status": "verified",
+    "name": "Munroe Island",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Munroe Island, Kerala, India",
+    "matchedLabel": "Chittumala - Munroe Island Road, Chittumala, Kizhakkekallada, Kollam, Kerala, 691502, India",
+    "latitude": 9.005606,
+    "longitude": 76.644182
+  },
+  "kuttanad": {
+    "status": "verified",
+    "name": "Kuttanad",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Kuttanad, Kerala, India",
+    "matchedLabel": "Kuttanad, Alappuzha, Kerala, India",
+    "latitude": 9.450746,
+    "longitude": 76.430818
+  },
+  "varkala": {
+    "status": "verified",
+    "name": "Varkala",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Varkala, Kerala, India",
+    "matchedLabel": "Varkala, Thiruvananthapuram, Kerala, 695141, India",
+    "latitude": 8.734043,
+    "longitude": 76.725285
+  },
+  "kovalam": {
+    "status": "verified",
+    "name": "Kovalam",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Kovalam, Kerala, India",
+    "matchedLabel": "Kovalam, Neyyattinkara, Thiruvananthapuram, Kerala, 695527, India",
+    "latitude": 8.390259,
+    "longitude": 76.978515
+  },
+  "cherai-beach": {
+    "status": "verified",
+    "name": "Cherai Beach",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Cherai Beach, Kerala, India",
+    "matchedLabel": "Cherai Beach, Cherai, Kochi, Ernakulam, Kerala, India",
+    "latitude": 10.143753,
+    "longitude": 76.177601
+  },
+  "marari-beach": {
+    "status": "verified",
+    "name": "Marari Beach",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Marari Beach, Kerala, India",
+    "matchedLabel": "Marari Beach, Mararikkulam, Cherthala, Alappuzha, Kerala, India",
+    "latitude": 9.60318,
+    "longitude": 76.297994
+  },
+  "bekal-beach": {
+    "status": "verified",
+    "name": "Bekal Beach",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Bekal Beach, Kerala, India",
+    "matchedLabel": "Bekal Beach Park, Pallikere, Hosdurg, Kasaragod, Kerala, 671316, India",
+    "latitude": 12.387868,
+    "longitude": 75.041128
+  },
+  "muzhappilangad": {
+    "status": "verified",
+    "name": "Muzhappilangad Beach",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Muzhappilangad Beach, Kerala, India",
+    "matchedLabel": "Muzhappilangad Beach, Muzhappilangad, Kannur, Kerala, India",
+    "latitude": 11.794446,
+    "longitude": 75.443321
+  },
+  "athirappilly": {
+    "status": "verified",
+    "name": "Athirappilly",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Athirappilly, Kerala, India",
+    "matchedLabel": "Athirappilly, Chalakkudy, Thrissur, Kerala, India",
+    "latitude": 10.288118,
+    "longitude": 76.558485
+  },
+  "vazhachal": {
+    "status": "verified",
+    "name": "Vazhachal",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Vazhachal, Kerala, India",
+    "matchedLabel": "Athirappilly and Vazhachal Waterfalls, Aluva, Ernakulam, Kerala, India",
+    "latitude": 10.284799,
+    "longitude": 76.569118
+  },
+  "meenmutty-falls": {
+    "status": "verified",
+    "name": "Meenmutty Falls",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Meenmutty Falls, Kerala, India",
+    "matchedLabel": "Meenmutty Falls, Vythiri, Wayanad, Kerala, 643205, India",
+    "latitude": 11.528406,
+    "longitude": 76.236676
+  },
+  "soochipara-falls": {
+    "status": "verified",
+    "name": "Soochipara Falls",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Soochipara Falls, Kerala, India",
+    "matchedLabel": "Soochipara Water Falls, Chooralmala, Vythiri, Wayanad, Kerala, 673577, India",
+    "latitude": 11.511215,
+    "longitude": 76.163429
+  },
+  "thommankuthu": {
+    "status": "verified",
+    "name": "Thommankuthu",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Thommankuthu, Kerala, India",
+    "matchedLabel": "Thommankuthu, Thommankutthu, Thodupuzha, Idukki, Kerala, India",
+    "latitude": 9.966209,
+    "longitude": 76.839571
+  },
+  "fort-kochi": {
+    "status": "verified",
+    "name": "Fort Kochi",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Fort Kochi, Kerala, India",
+    "matchedLabel": "Fort Kochi, Kochi, Ernakulam, Kerala, 682001, India",
+    "latitude": 9.967569,
+    "longitude": 76.24219
+  },
+  "mattancherry": {
+    "status": "verified",
+    "name": "Mattancherry",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Mattancherry, Kerala, India",
+    "matchedLabel": "Mattancherry, Kochi, Ernakulam, Kerala, 682002, India",
+    "latitude": 9.958913,
+    "longitude": 76.258835
+  },
+  "thrissur": {
+    "status": "verified",
+    "name": "Thrissur",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Thrissur, Kerala, India",
+    "matchedLabel": "Thrissur, Kerala, India",
+    "latitude": 10.478697,
+    "longitude": 76.273651
+  },
+  "palakkad-fort": {
+    "status": "verified",
+    "name": "Palakkad Fort",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Palakkad Fort, Kerala, India",
+    "matchedLabel": "Palakkad Fort, Kunnathurmedu, Palakkad, Kerala, 678001, India",
+    "latitude": 10.763656,
+    "longitude": 76.656812
+  },
+  "bekal-fort": {
+    "status": "verified",
+    "name": "Bekal Fort",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Bekal Fort, Kerala, India",
+    "matchedLabel": "Bekal Fort, Bekal Fort Road, Bekal, Hosdurg, Kasaragod, Kerala, 671316, India",
+    "latitude": 12.392224,
+    "longitude": 75.032765
+  },
+  "thekkady": {
+    "status": "verified",
+    "name": "Thekkady",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Thekkady, Kerala, India",
+    "matchedLabel": "Thekkady, Peerumade, Idukki, Kerala, 685509, India",
+    "latitude": 9.5805,
+    "longitude": 77.181142
+  },
+  "silent-valley": {
+    "status": "verified",
+    "name": "Silent Valley",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Silent Valley, Kerala, India",
+    "matchedLabel": "Silent Valley National Park, Mannarkad, Palakkad, Kerala, India",
+    "latitude": 11.138866,
+    "longitude": 76.440528
+  },
+  "parambikulam": {
+    "status": "verified",
+    "name": "Parambikulam",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Parambikulam, Kerala, India",
+    "matchedLabel": "Parambikulam Dam, Parambikkulam, Chittur, Palakkad, Kerala, 678661, India",
+    "latitude": 10.387471,
+    "longitude": 76.769057
+  },
+  "eravikulam": {
+    "status": "verified",
+    "name": "Eravikulam National Park",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Eravikulam National Park, Kerala, India",
+    "matchedLabel": "Eravikulam National Park, Lakkomukudi, Devikulam, Idukki, Kerala, India",
+    "latitude": 10.227508,
+    "longitude": 77.074318
+  },
+  "thattekad": {
+    "status": "verified",
+    "name": "Thattekad",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Thattekad, Kerala, India",
+    "matchedLabel": "Thattekad, Kothamangalam, Ernakulam, Kerala, 686681, India",
+    "latitude": 10.13334,
+    "longitude": 76.70002
+  },
+  "cheppara": {
+    "status": "verified",
+    "name": "Cheppara",
+    "source": "OpenStreetMap Nominatim",
+    "query": "Cheppara, Thrissur, Kerala, India",
+    "matchedLabel": "Cheppara, Poonamala Road, Talappilly, Thrissur, Kerala, 680028, India",
+    "latitude": 10.620496,
+    "longitude": 76.251889
+  }
+}

@@ -5,13 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  destinations,
+  resolveDestinationImageSrc,
   type Destination,
-} from "@/lib/destinations";
+  type DestinationCategoryCount,
+} from "@/lib/api/destinations";
 
 interface Props {
   place: Destination;
   related: Destination[];
+  categories: DestinationCategoryCount[];
 }
 
 const paragraphClass =
@@ -23,6 +25,7 @@ const headingClass =
 export default function DestinationBlogClient({
   place,
   related,
+  categories,
 }: Props) {
   const [copied, setCopied] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -30,22 +33,17 @@ export default function DestinationBlogClient({
 
   const shareTimer = useRef<number | null>(null);
 
-  // Destination categories
-  const categories = Array.from(
-    new Set(destinations.map((item) => item.category))
-  );
-
   // Calculate article reading time
   const articleText = [
-    place.description,
-    place.introduction,
-    place.experiences,
-    place.bestTime,
-    place.gettingThere,
-    place.stay,
-    place.tips,
-    ...place.highlights,
-    ...place.itinerary,
+    place.description ?? "",
+    place.introduction ?? "",
+    place.experiences ?? "",
+    place.bestTime ?? "",
+    place.gettingThere ?? "",
+    place.stay ?? "",
+    place.tips ?? "",
+    ...(place.highlights ?? []),
+    ...(place.itinerary ?? []),
   ].join(" ");
 
   const readingTime = Math.max(
@@ -191,7 +189,7 @@ export default function DestinationBlogClient({
   }, []);
 
   return (
-    <main className="min-h-screen bg-white font-sans text-[#292929] selection:bg-[#A27C45] selection:text-white">
+    <main className="min-h-screen overflow-x-clip bg-white font-sans text-[#292929] selection:bg-[#A27C45] selection:text-white">
 
       {/* Reading Progress */}
       <div
@@ -205,15 +203,21 @@ export default function DestinationBlogClient({
       />
 
       {/* Full Width Featured Image */}
-      <section className="relative h-[320px] w-full overflow-hidden bg-[#14291c] sm:h-[420px] md:h-[480px] lg:h-[560px]">
-        <Image
-          src={place.image}
-          alt={`${place.name}, Kerala`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+      <section className="relative mt-[68px] h-[clamp(240px,56vw,420px)] w-full overflow-hidden bg-[#14291c] sm:mt-[76px] sm:h-[420px] md:mt-0 md:h-[480px] lg:h-[560px]">
+        {(() => {
+          const heroSrc = resolveDestinationImageSrc(place.image);
+          return (
+            <Image
+              src={heroSrc}
+              alt={`${place.name}, Kerala`}
+              fill
+              priority
+              unoptimized={heroSrc.startsWith("http")}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          );
+        })()}
 
         {/* Minimal Image Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/20" />
@@ -255,7 +259,7 @@ export default function DestinationBlogClient({
       </section>
 
       {/* Main Editorial Layout */}
-      <section className="px-6 py-12 md:py-16 lg:px-10 lg:py-20">
+      <section className="px-4 py-10 sm:px-6 md:py-16 lg:px-10 lg:py-20">
 
         <div className="mx-auto grid max-w-[1280px] items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
 
@@ -264,11 +268,11 @@ export default function DestinationBlogClient({
 
             {/* Article Category */}
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[2.5px] text-[#A27C45]">
-              {place.category} · Kerala Travel Journal
+              {place.category || "Destination"} · Kerala Travel Journal
             </p>
 
             {/* Blog Title */}
-            <h1 className="font-serif text-[34px] font-normal leading-[1.18] tracking-[-0.7px] text-[#14291c] sm:text-[44px] md:text-[52px] lg:text-[56px]">
+            <h1 className="font-serif text-[clamp(1.9rem,6vw,3.5rem)] font-normal leading-[1.18] tracking-tight text-[#14291c] sm:tracking-[-0.7px]">
               Discover {place.name}
             </h1>
 
@@ -482,28 +486,22 @@ export default function DestinationBlogClient({
 
               <div className="space-y-0">
 
-                {categories.map((category) => {
-                  const count = destinations.filter(
-                    (item) => item.category === category
-                  ).length;
+                {categories.map(({ category, count }) => (
+                  <Link
+                    key={category}
+                    href={`/destination?category=${encodeURIComponent(category)}`}
+                    className={`flex items-center justify-between gap-3 border-b border-[#e9e9e4] py-3.5 text-[14px] transition-colors hover:text-[#A27C45] ${category === place.category
+                        ? "font-semibold text-[#A27C45]"
+                        : "text-[#555555]"
+                      }`}
+                  >
+                    <span>{category}</span>
 
-                  return (
-                    <Link
-                      key={category}
-                      href={`/destination?category=${encodeURIComponent(category)}`}
-                      className={`flex items-center justify-between gap-3 border-b border-[#e9e9e4] py-3.5 text-[14px] transition-colors hover:text-[#A27C45] ${category === place.category
-                          ? "font-semibold text-[#A27C45]"
-                          : "text-[#555555]"
-                        }`}
-                    >
-                      <span>{category}</span>
-
-                      <span className="text-[12px] text-[#888888]">
-                        ({count})
-                      </span>
-                    </Link>
-                  );
-                })}
+                    <span className="text-[12px] text-[#888888]">
+                      ({count})
+                    </span>
+                  </Link>
+                ))}
 
               </div>
 
@@ -620,15 +618,15 @@ export default function DestinationBlogClient({
                   },
                   {
                     label: "Best Time",
-                    value: place.bestTime,
+                    value: place.bestTime || "Year-round",
                   },
                   {
                     label: "Duration",
-                    value: place.duration,
+                    value: place.duration || "Flexible",
                   },
                   {
                     label: "Category",
-                    value: place.category,
+                    value: place.category || "Destination",
                   },
                 ].map((item) => (
                   <div
@@ -694,21 +692,25 @@ export default function DestinationBlogClient({
                 >
 
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#e4e6de]">
-
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-
+                    {(() => {
+                      const relatedSrc = resolveDestinationImageSrc(item.image);
+                      return (
+                        <Image
+                          src={relatedSrc}
+                          alt={item.name}
+                          fill
+                          unoptimized={relatedSrc.startsWith("http")}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      );
+                    })()}
                   </div>
 
                   <div className="pb-4 pt-5">
 
                     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[2px] text-[#A27C45]">
-                      {item.category}
+                      {item.category || "Destination"}
                     </p>
 
                     <h3 className="font-serif text-[25px] leading-snug text-[#14291c] transition-colors group-hover:text-[#A27C45]">
@@ -716,7 +718,7 @@ export default function DestinationBlogClient({
                     </h3>
 
                     <p className="mt-3 line-clamp-2 text-[14px] leading-[1.8] text-[#666666]">
-                      {item.description}
+                      {item.description ?? item.cardDescription ?? ""}
                     </p>
 
                     <span className="mt-5 inline-flex items-center gap-3 border-b border-[#A27C45] pb-1 text-[12px] font-medium uppercase tracking-[1px] text-[#14291c] transition-colors group-hover:text-[#A27C45]">

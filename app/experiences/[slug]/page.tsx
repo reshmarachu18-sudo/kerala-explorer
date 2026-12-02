@@ -61,10 +61,10 @@ async function ExperienceArticleContent({
   return (
     <main className="bg-white text-[#1B261D]">
       {/* ARTICLE HEADER */}
-      <section className="bg-[#F7F5F0] px-6 pb-16 pt-36 md:pb-24 md:pt-44">
+      <section className="bg-[#F7F5F0] px-5 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-36 md:pb-24 md:pt-44">
         <div className="mx-auto max-w-[1100px] text-center">
           {/* BREADCRUMB */}
-          <div className="mb-10 flex flex-wrap items-center justify-center gap-3 text-xs text-gray-500">
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-3 text-xs text-gray-500 sm:mb-10">
             <Link
               href="/"
               className="transition-colors hover:text-[#A27C45]"
@@ -88,11 +88,11 @@ async function ExperienceArticleContent({
             </span>
           </div>
 
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[4px] text-[#A27C45]">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[3px] text-[#A27C45] sm:mb-6 sm:tracking-[4px]">
             {experience.category}
           </p>
 
-          <h1 className="font-serif text-5xl leading-[1.1] tracking-[-2px] md:text-7xl lg:text-[86px]">
+          <h1 className="break-words font-serif text-[clamp(2.15rem,7.5vw,5.375rem)] leading-[1.1] tracking-tight md:tracking-[-2px]">
             {experience.title}
           </h1>
 
@@ -116,7 +116,7 @@ async function ExperienceArticleContent({
 
       {/* FEATURED IMAGE */}
       <section className="px-4 py-5 sm:px-6 lg:px-10">
-        <div className="relative mx-auto h-[350px] max-w-[1450px] overflow-hidden rounded-[6px] sm:h-[500px] lg:h-[680px]">
+        <div className="relative mx-auto h-[clamp(230px,56vw,420px)] max-w-[1450px] overflow-hidden rounded-[6px] sm:h-[500px] lg:h-[680px]">
           <Image
             src={experience.image}
             alt={experience.title}

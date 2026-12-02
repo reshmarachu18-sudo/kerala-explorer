@@ -128,17 +128,17 @@ export default function SeasonsSection() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-16">
         {/* ── HEADER ── */}
         <div className="max-w-3xl">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-[#C8A96E]" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C8A96E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E] sm:tracking-[0.3em]">
               The Rhythms of God&apos;s Own Country
             </p>
           </div>
 
-          <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.15] tracking-tight text-[#FAF8F5] sm:text-[48px] lg:text-[58px]">
+          <h2 className="mt-5 font-serif text-[clamp(2rem,5.8vw,3.625rem)] font-normal leading-[1.15] tracking-tight text-[#FAF8F5]">
             Four Seasons. <br />
             <span className="italic text-[#E8C37E]">Four Different Worlds.</span>
           </h2>
@@ -158,13 +158,13 @@ export default function SeasonsSection() {
               <button
                 key={season.id}
                 onClick={() => setActiveSeason(season)}
-                className={`group relative rounded-xl border p-4 text-left transition-all duration-300 sm:p-5 ${
+                className={`group relative rounded-xl border p-3 text-left transition-all duration-300 sm:p-5 ${
                   isSelected
                     ? "border-[#E8C37E] bg-[#1A3324] shadow-xl shadow-black/40"
                     : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-1">
                   <span
                     className={`text-[10px] font-bold uppercase tracking-wider ${
                       isSelected ? "text-[#E8C37E]" : "text-[#8E9A8B]"
@@ -173,13 +173,13 @@ export default function SeasonsSection() {
                     {season.period}
                   </span>
                   <span
-                    className={`h-2 w-2 rounded-full transition-transform duration-300 ${
+                    className={`h-2 w-2 shrink-0 rounded-full transition-transform duration-300 ${
                       isSelected ? "scale-100 bg-[#E8C37E]" : "scale-0 bg-transparent"
                     }`}
                   />
                 </div>
 
-                <h3 className="mt-2 font-serif text-lg font-normal leading-snug text-white sm:text-xl">
+                <h3 className="mt-2 font-serif text-base font-normal leading-snug text-white sm:text-lg lg:text-xl">
                   {season.name}
                 </h3>
 
@@ -280,7 +280,7 @@ export default function SeasonsSection() {
 
           {/* RIGHT: Visual Luxury Photo Card */}
           <div className="relative">
-            <div className="relative aspect-[4/5] min-h-[420px] w-full overflow-hidden rounded-xl border border-white/15 bg-[#0D1911] shadow-2xl">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/15 bg-[#0D1911] shadow-2xl sm:min-h-[420px]">
               <Image
                 key={activeSeason.image}
                 src={activeSeason.image}

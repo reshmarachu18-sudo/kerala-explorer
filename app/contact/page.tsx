@@ -3,9 +3,10 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function ContactPage() {
+  const prefersReducedMotion = useReducedMotion();
  
 const [submitted, setSubmitted] = useState(false);
 const [loading, setLoading] = useState(false);
@@ -66,19 +67,23 @@ const handleSubmit = async (
     <main className="bg-white text-[#242424]">
 
       {/* ================= HERO SECTION ================= */}
-      <section className="relative flex min-h-[560px] items-center justify-center overflow-hidden px-5 py-32 sm:min-h-[650px]">
+      <section className="relative flex min-h-[440px] items-center justify-center overflow-hidden px-5 pb-16 pt-28 sm:min-h-[560px] sm:py-32 md:min-h-[650px]">
 
         {/* Animated Background */}
         <motion.div
           className="absolute inset-0"
           initial={{ scale: 1 }}
-          animate={{ scale: 1.1 }}
-          transition={{
-            duration: 16,
-            ease: "linear",
-            repeat: Infinity,
-            repeatType: "reverse",
-          }}
+          animate={prefersReducedMotion ? { scale: 1 } : { scale: 1.1 }}
+          transition={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  duration: 16,
+                  ease: "linear",
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                }
+          }
         >
           <Image
             src="/contactt-us.jpg"
@@ -116,7 +121,7 @@ const handleSubmit = async (
               delay: 0.4,
               ease: "easeOut",
             }}
-            className="font-serif text-5xl font-normal leading-tight text-white sm:text-6xl md:text-7xl"
+            className="font-serif text-[clamp(2.35rem,8vw,4.5rem)] font-normal leading-tight text-white"
           >
             Get in{" "}
             <span className="italic text-[#E8C99C]">
@@ -167,9 +172,9 @@ const handleSubmit = async (
       </section>
 
       {/* ================= CONTACT SECTION ================= */}
-      <section className="bg-[#F8F5F2] px-6 py-20 sm:px-10 md:py-28 lg:py-36">
+      <section className="bg-[#F8F5F2] px-5 py-16 sm:px-10 md:py-28 lg:py-36">
 
-        <div className="mx-auto grid max-w-[1050px] grid-cols-1 gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1050px] grid-cols-1 gap-12 sm:gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-24">
 
           {/* ================= LEFT CONTENT ================= */}
           <motion.div
@@ -177,10 +182,10 @@ const handleSubmit = async (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col"
+            className="flex min-w-0 flex-col"
           >
 
-            <h2 className="font-serif text-[44px] font-normal leading-tight text-[#9B552B] sm:text-[56px]">
+            <h2 className="font-serif text-[clamp(2rem,7vw,3.5rem)] font-normal leading-tight text-[#9B552B]">
               Get in Touch
             </h2>
 

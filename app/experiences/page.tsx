@@ -18,13 +18,13 @@ export default function ExperiencesPage() {
   return (
     <main className="bg-white text-[#1B261D]">
       {/* HERO */}
-      <section className="bg-[#F7F5F0] px-6 pb-20 pt-36 md:pb-28 md:pt-44">
+      <section className="bg-[#F7F5F0] px-5 pb-14 pt-28 sm:px-6 sm:pb-20 sm:pt-36 md:pb-28 md:pt-44">
         <div className="mx-auto max-w-[1200px] text-center">
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[4px] text-[#A27C45]">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[3px] text-[#A27C45] sm:mb-6 sm:tracking-[4px]">
             Discover Kerala
           </p>
 
-          <h1 className="font-serif text-5xl leading-[1.1] tracking-[-2px] md:text-7xl lg:text-[90px]">
+          <h1 className="font-serif text-[clamp(2.35rem,8vw,5.625rem)] leading-[1.1] tracking-tight md:tracking-[-2px]">
             Beyond the
             <br />
             <span className="italic text-[#A27C45]">

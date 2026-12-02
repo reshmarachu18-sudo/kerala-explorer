@@ -95,15 +95,15 @@ export default function HeroThree() {
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />
 
-      {/* Subtle hover overlay */}
-      <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/35" />
+      {/* Subtle overlay — keep captions legible on touch devices while preserving hover reveal on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent transition-colors duration-500 lg:from-black/0 lg:via-transparent lg:group-hover:bg-black/35" />
 
       {/* Destination name */}
-      <div className="absolute inset-x-0 bottom-0 translate-y-4 bg-gradient-to-t from-black/75 to-transparent px-6 pb-6 pt-12 text-left opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-        <h3 className="text-lg font-semibold text-white md:text-xl">
+      <div className="absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-5 pb-5 pt-10 text-left opacity-100 transition-all duration-500 sm:px-6 sm:pb-6 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+        <h3 className="text-base font-semibold text-white sm:text-lg md:text-xl">
           {photos[index].title}
         </h3>
-        <p className="mt-1 text-sm text-white/80">
+        <p className="mt-1 text-xs text-white/80 sm:text-sm">
           Discover Kerala
         </p>
       </div>
@@ -111,10 +111,10 @@ export default function HeroThree() {
   );
 
   return (
-    <section className="w-full bg-white pb-20 pt-20 md:pt-28">
+    <section className="w-full bg-white pb-16 pt-16 sm:pb-20 sm:pt-20 md:pt-28">
 
       {/* Heading */}
-      <div className="mx-auto mb-14 max-w-[1000px] px-6 text-center md:mb-16">
+      <div className="mx-auto mb-12 max-w-[1000px] px-5 text-center sm:px-6 md:mb-16">
 
         {/* Decorative logo */}
         <div className="mb-5 flex justify-center">
@@ -125,11 +125,11 @@ export default function HeroThree() {
           </div>
         </div>
 
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[4px] text-[#A27C45]">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[3px] text-[#A27C45] sm:tracking-[4px]">
           Discover God&apos;s Own Country
         </p>
 
-        <h2 className="text-3xl font-semibold uppercase tracking-tight text-[#222222] md:text-4xl lg:text-[42px]">
+        <h2 className="text-[clamp(1.65rem,4.5vw,2.625rem)] font-semibold uppercase leading-tight tracking-tight text-[#222222]">
           Where Nature Becomes Adventure
         </h2>
 
@@ -270,7 +270,7 @@ export default function HeroThree() {
 
           {/* Fullscreen image */}
           <div
-            className="relative h-[75vh] w-full max-w-6xl"
+            className="relative h-[65dvh] w-full max-w-6xl sm:h-[75dvh]"
             onClick={(e) => e.stopPropagation()}
           >
             <Image

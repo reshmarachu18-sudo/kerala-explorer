@@ -77,7 +77,7 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white">
 
-         <section className="relative flex min-h-[750px] w-full items-center overflow-hidden bg-[#FFF8EF] py-20 lg:min-h-[820px]">
+         <section className="relative flex min-h-[560px] w-full items-center overflow-hidden bg-[#FFF8EF] pb-16 pt-28 sm:pt-32 lg:min-h-[820px] lg:py-24">
 
       {/* Background Decorative Elements */}
       <div className="pointer-events-none absolute -left-32 top-20 h-[350px] w-[350px] rounded-full bg-[#FFE6C7]/50 blur-[100px]" />
@@ -168,18 +168,18 @@ export default function AboutPage() {
   </div>
 
   {/* Main Content Panel */}
-  <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-12 pt-32 md:pt-52">
+  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-28 sm:pt-32 md:pt-52">
 
     <motion.div
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 1 }}
-      className="bg-[#F5F1E9] px-7 py-12 md:px-16 md:py-20 shadow-2xl"
+      className="bg-[#F5F1E9] px-5 py-9 sm:px-8 sm:py-12 md:px-16 md:py-20 shadow-2xl"
     >
 
-      <div className="flex justify-between items-center mb-10">
-        <span className="text-[#A27C45] text-xs tracking-[0.3em]">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-8 sm:mb-10">
+        <span className="text-[#A27C45] text-xs tracking-[0.25em] sm:tracking-[0.3em]">
           KERALA EXPLORER
         </span>
         <span className="text-gray-500 text-xs tracking-widest">
@@ -187,14 +187,14 @@ export default function AboutPage() {
         </span>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-12">
+      <div className="grid md:grid-cols-2 gap-10 md:gap-12">
 
-        <div>
-          <p className="text-[#A27C45] text-sm tracking-[0.25em] mb-5">
+        <div className="min-w-0">
+          <p className="text-[#A27C45] text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.25em] mb-4 sm:mb-5">
             THE JOURNEY BEGINS
           </p>
 
-          <h2 className="text-5xl md:text-7xl font-serif text-[#292722] leading-[1.1]">
+          <h2 className="text-[clamp(2rem,8.5vw,4.5rem)] font-serif text-[#292722] leading-[1.1] break-words">
             Explore.
             <span className="block italic text-[#A27C45]">
               Experience.
@@ -282,7 +282,7 @@ export default function AboutPage() {
 </section>
 
 {/* SHARED BACKGROUND FOR SECTION 2 AND 3 */}
-<div className="relative bg-[url('/back.jpg')] bg-cover bg-center bg-fixed">
+<div className="relative bg-[url('/back.jpg')] bg-cover bg-center bg-scroll lg:bg-fixed">
 
   {/* DARK OVERLAY */}
   <div className="absolute inset-0 bg-black/50 pointer-events-none" />
@@ -315,7 +315,7 @@ export default function AboutPage() {
           <Link
             key={item.title}
             href={item.href}
-            className={`group relative block h-[350px] overflow-hidden rounded-[10px] sm:h-[400px] lg:h-[495px] ${
+            className={`group relative block h-[260px] overflow-hidden rounded-[10px] sm:h-[380px] lg:h-[495px] ${
               item.featured ? "sm:col-span-2" : ""
             }`}
           >
@@ -329,14 +329,14 @@ export default function AboutPage() {
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
 
-            <div className="absolute inset-0 flex flex-col justify-center px-8 text-white md:px-10">
+            <div className="absolute inset-0 flex flex-col justify-center px-6 text-white sm:px-8 md:px-10">
               {item.subtitle.trim() && (
-                <span className="font-script text-5xl leading-none md:text-6xl">
+                <span className="font-serif text-4xl italic leading-none sm:text-5xl md:text-6xl">
                   {item.subtitle}
                 </span>
               )}
 
-              <h3 className="mt-3 text-2xl font-bold tracking-wide md:text-4xl">
+              <h3 className="mt-3 text-xl font-bold tracking-wide sm:text-2xl md:text-4xl">
                 {item.title}
               </h3>
             </div>
