@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SyntheticEvent } from "react";
 
@@ -147,6 +148,19 @@ export default function Hero() {
       id="home"
       className="relative isolate mt-[68px] h-[clamp(300px,60vw,520px)] w-full overflow-hidden bg-black sm:mt-[72px] sm:h-[clamp(320px,64svh,560px)] md:mt-0 md:h-[clamp(520px,68svh,760px)] lg:h-[100svh] lg:min-h-[600px]"
     >
+      {/* Preloaded first-frame hero backdrop to avoid poster flash on initial render/refresh */}
+      <Image
+        src="/hero-poster.webp"
+        alt=""
+        fill
+        unoptimized
+        loading="eager"
+        fetchPriority="high"
+        sizes="100vw"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_42%] md:object-center"
+      />
+
       {/* Full HD Cinematic Background Video */}
       <video
         ref={videoRef}
