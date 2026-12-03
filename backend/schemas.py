@@ -4,11 +4,23 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import datetime
-from typing import Any
+from datetime import datetime, timezone
+from typing import Annotated, Any
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator, model_validator
+
+
+def _ensure_utc_datetime(value: Any) -> Any:
+    """Normalize naive UTC datetimes to explicit UTC ISO-8601 output."""
+    if value is None or not isinstance(value, datetime):
+        return value
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
+UTCDatetime = Annotated[datetime, BeforeValidator(_ensure_utc_datetime)]
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SAFE_LOCAL_IMAGE_PATTERN = re.compile(r"^/[A-Za-z0-9._/-]+$")
@@ -445,3 +457,191 @@ class AIConversationDeleteOut(BaseModel):
 
     status: str
     id: int
+
+
+class AuthSessionSyncOut(BaseModel):
+    """Non-sensitive acknowledgement for authenticated Clerk session tracking."""
+
+    tracked: bool
+    created: bool
+    updated: bool
+    throttled: bool
+
+
+class AuthSessionLogoutOut(BaseModel):
+    """Acknowledgement for confirmed session logout tracking."""
+
+    loggedOut: bool
+    updated: bool
+
+
+class ClerkWebhookOut(BaseModel):
+    """Acknowledgement for verified Clerk session lifecycle webhook delivery."""
+
+    received: bool
+    processed: bool
+    ignored: bool = False
+    eventType: str | None = None
+
+
+class AdminUserSummaryOut(BaseModel):
+    """Summary row for an application user in the admin user management table."""
+
+    id: int
+    name: str | None = None
+    email: str | None = None
+    createdAt: UTCDatetime | None = None
+    firstLoginAt: UTCDatetime | None = None
+    lastLoginAt: UTCDatetime | None = None
+    lastActiveAt: UTCDatetime | None = None
+    totalSessions: int = 0
+    totalConversations: int = 0
+    totalChatMessages: int = 0
+    latestDeviceType: str | None = None
+
+
+class AdminUserListOut(BaseModel):
+    """Paginated response for GET /api/admin/users."""
+
+    items: list[AdminUserSummaryOut]
+    total: int
+    page: int
+    pageSize: int
+    totalPages: int
+    sortBy: str
+    sortOrder: str
+
+
+class AdminUserStatsOut(BaseModel):
+    """Aggregate KPI summary for GET /api/admin/users/stats."""
+
+    totalUsers: int
+    newUsersToday: int
+    newUsersLast7Days: int
+    newUsersLast30Days: int
+    totalSessions: int
+    sessionsToday: int
+    recentlyActiveUsers: int
+    recentlyActiveWindowMinutes: int
+    usersWithLoginHistory: int
+    usersWithoutLoginHistory: int
+    reportingTimezone: str
+
+
+class AdminUserDetailOut(BaseModel):
+    """Detailed profile and engagement counts for a single application user."""
+
+    id: int
+    name: str | None = None
+    email: str | None = None
+    createdAt: UTCDatetime | None = None
+    loginSessionCount: int = 0
+    firstLoginAt: UTCDatetime | None = None
+    lastLoginAt: UTCDatetime | None = None
+    lastActiveAt: UTCDatetime | None = None
+    conversationCount: int = 0
+    chatMessageCount: int = 0
+    savedDestinationCount: int = 0
+    savedItineraryCount: int = 0
+    latestDeviceType: str | None = None
+
+
+class AdminLoginHistoryItemOut(BaseModel):
+    """Sanitized login session entry for a single user (no session IDs or secrets)."""
+
+    id: int
+    loginAt: UTCDatetime
+    logoutAt: UTCDatetime | None = None
+    lastActiveAt: UTCDatetime
+    loginMethod: str | None = None
+    deviceType: str | None = None
+    browser: str | None = None
+    operatingSystem: str | None = None
+
+
+class AdminUserLoginHistoryListOut(BaseModel):
+    """Paginated login history response for GET /api/admin/users/{id}/login-history."""
+
+    userId: int
+    items: list[AdminLoginHistoryItemOut]
+    total: int
+    page: int
+    pageSize: int
+    totalPages: int
+
+
+class AdminLoginHistoryEntryOut(BaseModel):
+    """Sanitized global login record with associated user name and email."""
+
+    id: int
+    userId: int
+    userName: str | None = None
+    userEmail: str | None = None
+    loginAt: UTCDatetime
+    logoutAt: UTCDatetime | None = None
+    lastActiveAt: UTCDatetime
+    loginMethod: str | None = None
+    deviceType: str | None = None
+    browser: str | None = None
+    operatingSystem: str | None = None
+
+
+class AdminLoginHistoryOut(BaseModel):
+    """Paginated response for GET /api/admin/login-history."""
+
+    items: list[AdminLoginHistoryEntryOut]
+    total: int
+    page: int
+    pageSize: int
+    totalPages: int
+    sortBy: str
+    sortOrder: str
+
+
+class TrendPointOut(BaseModel):
+    """Time-series bucket with explicit period label and observed integer count."""
+
+    period: str
+    count: int
+
+
+class DistributionItemOut(BaseModel):
+    """Categorical breakdown item with count and percentage share."""
+
+    label: str
+    count: int
+    percentage: float
+
+
+class AdminUserEngagementSummaryOut(BaseModel):
+    """Database-wide engagement ratios across local application users."""
+
+    totalUsers: int
+    usersWithSessions: int
+    usersWithConversations: int
+    totalSessions: int
+    totalConversations: int
+    totalChatMessages: int
+    avgSessionsPerActiveUser: float
+    avgMessagesPerConversation: float
+    recentlyActiveUsers: int
+
+
+class AdminUserAnalyticsOut(BaseModel):
+    """Structured chart-ready analytics payload for GET /api/admin/analytics/users."""
+
+    startDate: str
+    endDate: str
+    reportingTimezone: str
+    recentlyActiveWindowMinutes: int
+    dailyLoginTrends: list[TrendPointOut]
+    dailyActiveUsersObserved: list[TrendPointOut]
+    monthlyRegistrationTrends: list[TrendPointOut]
+    deviceDistribution: list[DistributionItemOut]
+    browserDistribution: list[DistributionItemOut]
+    operatingSystemDistribution: list[DistributionItemOut]
+    loginMethodDistribution: list[DistributionItemOut]
+    totalConversations: int
+    totalChatMessages: int
+    engagementSummary: AdminUserEngagementSummaryOut
+    notes: list[str]

@@ -28,6 +28,10 @@ try:
         AIProviderUpstreamError,
     )
     from .ai_providers.gemini_provider import GeminiAIProvider
+    from .clerk_profile_service import (
+        resolve_initial_user_profile,
+        sync_local_user_profile,
+    )
     from .rag_service import (
         extract_verified_destinations_from_reply,
         format_rag_context_block,
@@ -47,6 +51,10 @@ except ImportError:
         AIProviderUpstreamError,
     )
     from services.ai_providers.gemini_provider import GeminiAIProvider
+    from services.clerk_profile_service import (
+        resolve_initial_user_profile,
+        sync_local_user_profile,
+    )
     from services.rag_service import (
         extract_verified_destinations_from_reply,
         format_rag_context_block,
@@ -174,13 +182,41 @@ def acquire_user_ai_slot(clerk_id: str):
             _in_flight_users.discard(clerk_id)
 
 
-def get_or_create_local_user(db: Session, clerk_id: str) -> User:
-    """Look up or safely create the local User row using verified Clerk user ID only."""
+def get_or_create_local_user(
+    db: Session,
+    clerk_id: str,
+    *,
+    verified_name: str | None = None,
+    verified_email: str | None = None,
+    allow_profile_refresh: bool = True,
+    force_profile_refresh: bool = False,
+    raise_on_db_error: bool = False,
+) -> User:
+    """Look up or safely create the local User row and sync verified Clerk profile fields."""
     existing = db.query(User).filter(User.clerk_id == clerk_id).first()
     if existing is not None:
+        sync_local_user_profile(
+            db,
+            existing,
+            verified_name=verified_name,
+            verified_email=verified_email,
+            allow_api_lookup=allow_profile_refresh,
+            force_refresh=force_profile_refresh,
+            raise_on_db_error=raise_on_db_error,
+        )
         return existing
 
-    new_user = User(clerk_id=clerk_id)
+    initial_profile = resolve_initial_user_profile(
+        clerk_id,
+        verified_name=verified_name,
+        verified_email=verified_email,
+        allow_api_lookup=allow_profile_refresh,
+    )
+    new_user = User(
+        clerk_id=clerk_id,
+        name=initial_profile.name,
+        email=initial_profile.email,
+    )
     try:
         db.add(new_user)
         db.commit()
@@ -190,6 +226,14 @@ def get_or_create_local_user(db: Session, clerk_id: str) -> User:
         db.rollback()
         winner = db.query(User).filter(User.clerk_id == clerk_id).first()
         if winner is not None:
+            sync_local_user_profile(
+                db,
+                winner,
+                verified_name=verified_name,
+                verified_email=verified_email,
+                allow_api_lookup=allow_profile_refresh,
+                force_refresh=False,
+            )
             return winner
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

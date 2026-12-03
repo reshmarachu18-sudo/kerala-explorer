@@ -8,6 +8,7 @@ import { Poppins, Manrope, Inter } from "next/font/google";
 
 import Navbar from "@/component/navbar";
 import Footer from "@/component/footer";
+import ClerkSessionTracker from "@/component/auth/ClerkSessionTracker";
 
 import "./globals.css";
 
@@ -53,6 +54,7 @@ export default function RootLayout({
         <body
           className={`${poppins.variable} ${manrope.variable} ${inter.variable} font-sans`}
         >
+          <ClerkSessionTracker />
           <Suspense fallback={null}>
             <Navbar />
           </Suspense>

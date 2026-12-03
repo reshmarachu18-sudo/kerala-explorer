@@ -13,6 +13,11 @@ from clerk_backend_api.security.types import AuthenticateRequestOptions
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, Request, status
 
+try:
+    from .services.clerk_profile_service import extract_profile_from_jwt_claims
+except ImportError:
+    from services.clerk_profile_service import extract_profile_from_jwt_claims
+
 BACKEND_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BACKEND_DIR.parent
 
@@ -36,6 +41,10 @@ class AuthenticatedUser:
 
     clerk_id: str
     session_id: str | None = None
+    auth_time: int | None = None
+    login_method: str | None = None
+    name: str | None = None
+    email: str | None = None
 
 
 def _derive_expected_issuer() -> str | None:
@@ -159,9 +168,28 @@ def require_clerk_user(request: Request) -> AuthenticatedUser:
             )
 
     session_id = payload.get("sid")
+    raw_auth_time = payload.get("auth_time")
+    auth_time: int | None = None
+    if isinstance(raw_auth_time, (int, float)) and not isinstance(raw_auth_time, bool):
+        if raw_auth_time > 1_500_000_000:
+            auth_time = int(raw_auth_time)
+
+    raw_amr = payload.get("amr")
+    login_method: str | None = None
+    if isinstance(raw_amr, list):
+        cleaned_methods = [str(m).strip() for m in raw_amr if isinstance(m, str) and m.strip()]
+        if cleaned_methods:
+            login_method = ", ".join(cleaned_methods)[:100]
+
+    jwt_profile = extract_profile_from_jwt_claims(payload)
+
     return AuthenticatedUser(
         clerk_id=subject.strip(),
-        session_id=session_id if isinstance(session_id, str) else None,
+        session_id=session_id.strip() if isinstance(session_id, str) and session_id.strip() else None,
+        auth_time=auth_time,
+        login_method=login_method,
+        name=jwt_profile.name,
+        email=jwt_profile.email,
     )
 
 

@@ -7,18 +7,24 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 try:
-    from .database import Base, engine, get_db
+    from .database import Base, DATABASE_URL, _is_production_runtime, engine, get_db, is_sqlite_url
     from . import models  # noqa: F401
     from .routers.admin import router as admin_router
+    from .routers.admin_users import router as admin_users_router
     from .routers.ai import router as ai_router
+    from .routers.auth_session import router as auth_session_router
+    from .routers.auth_session import track_verified_clerk_session
     from .routers.destinations import router as destinations_router
     from .routers.media import router as media_router
     from .storage import default_storage
 except ImportError:
-    from database import Base, engine, get_db
+    from database import Base, DATABASE_URL, _is_production_runtime, engine, get_db, is_sqlite_url
     import models  # noqa: F401
     from routers.admin import router as admin_router
+    from routers.admin_users import router as admin_users_router
     from routers.ai import router as ai_router
+    from routers.auth_session import router as auth_session_router
+    from routers.auth_session import track_verified_clerk_session
     from routers.destinations import router as destinations_router
     from routers.media import router as media_router
     from storage import default_storage
@@ -26,7 +32,9 @@ except ImportError:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    # Never auto-create tables on production/PostgreSQL; schema + RLS must be applied via migrations.
+    if is_sqlite_url(DATABASE_URL) and not _is_production_runtime():
+        Base.metadata.create_all(bind=engine)
     default_storage.ensure_ready()
     yield
 
@@ -73,10 +81,14 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 
-app.include_router(destinations_router)
-app.include_router(admin_router)
+_protected_session_deps = [Depends(track_verified_clerk_session)]
+
+app.include_router(auth_session_router)
+app.include_router(destinations_router, dependencies=_protected_session_deps)
+app.include_router(admin_router, dependencies=_protected_session_deps)
+app.include_router(admin_users_router, dependencies=_protected_session_deps)
 app.include_router(media_router)
-app.include_router(ai_router)
+app.include_router(ai_router, dependencies=_protected_session_deps)
 
 
 # Home endpoint

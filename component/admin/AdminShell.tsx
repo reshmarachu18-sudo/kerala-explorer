@@ -9,6 +9,9 @@ import {
   LayoutDashboard,
   MapPin,
   PlusCircle,
+  Users,
+  History,
+  BarChart3,
   ExternalLink,
   Menu,
   X,
@@ -28,6 +31,24 @@ const navItems = [
     href: "/admin/destinations/new",
     icon: PlusCircle,
     exact: true,
+  },
+  {
+    label: "Users",
+    href: "/admin/users",
+    icon: Users,
+    exact: false,
+  },
+  {
+    label: "Login History",
+    href: "/admin/login-history",
+    icon: History,
+    exact: false,
+  },
+  {
+    label: "User Analytics",
+    href: "/admin/analytics/users",
+    icon: BarChart3,
+    exact: false,
   },
 ];
 
@@ -55,11 +76,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           pathname !== "/admin/destinations/new")
       );
     }
-    return pathname.startsWith(href);
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#14291c] text-white">
+    <div className="flex h-full flex-col justify-between overflow-y-auto bg-[#14291c] text-white">
       <div>
         <div className="border-b border-white/10 px-6 py-6">
           <Link
@@ -93,6 +114,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                   active

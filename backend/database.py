@@ -140,26 +140,34 @@ def create_configured_engine(raw_url: str | None = None) -> Engine:
         # Bounded pool tuned for Vercel serverless + Supabase Session pooler free tier limits.
         use_null_pool = _parse_pool_bool("DB_USE_NULL_POOL", False)
         if use_null_pool:
-            return create_engine(
+            target_engine = create_engine(
                 url_str,
                 connect_args=connect_args,
                 poolclass=NullPool,
             )
+        else:
+            is_vercel = _parse_pool_bool("VERCEL", False)
+            pool_size = _parse_pool_int("DB_POOL_SIZE", 1 if is_vercel else 5, minimum=1, maximum=10)
+            max_overflow = _parse_pool_int("DB_MAX_OVERFLOW", 2 if is_vercel else 5, minimum=0, maximum=10)
+            pool_recycle = _parse_pool_int("DB_POOL_RECYCLE", 300, minimum=60, maximum=3600)
 
-        is_vercel = _parse_pool_bool("VERCEL", False)
-        pool_size = _parse_pool_int("DB_POOL_SIZE", 1 if is_vercel else 5, minimum=1, maximum=10)
-        max_overflow = _parse_pool_int("DB_MAX_OVERFLOW", 2 if is_vercel else 5, minimum=0, maximum=10)
-        pool_recycle = _parse_pool_int("DB_POOL_RECYCLE", 300, minimum=60, maximum=3600)
+            target_engine = create_engine(
+                url_str,
+                connect_args=connect_args,
+                pool_pre_ping=True,
+                pool_size=pool_size,
+                max_overflow=max_overflow,
+                pool_recycle=pool_recycle,
+                pool_timeout=30,
+            )
 
-        return create_engine(
-            url_str,
-            connect_args=connect_args,
-            pool_pre_ping=True,
-            pool_size=pool_size,
-            max_overflow=max_overflow,
-            pool_recycle=pool_recycle,
-            pool_timeout=30,
-        )
+        @event.listens_for(target_engine, "connect")
+        def _ensure_postgres_utf8(dbapi_connection, _connection_record):
+            cursor = dbapi_connection.cursor()
+            cursor.execute("SET client_encoding TO 'UTF8'")
+            cursor.close()
+
+        return target_engine
 
     raise ValueError("Unsupported DATABASE_URL scheme. Expected sqlite:// or postgresql://.")
 
