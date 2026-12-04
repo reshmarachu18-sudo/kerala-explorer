@@ -46,6 +46,7 @@ export interface AdminDestinationPayload {
   stay?: string | null;
   itinerary: string[];
   tips?: string | null;
+  expectedVersion?: string | null;
 }
 
 export interface AdminDeleteResponse {

@@ -5,10 +5,15 @@ from __future__ import annotations
 import math
 import re
 from datetime import datetime, timezone
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from urllib.parse import urlparse
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator, model_validator
+
+try:
+    from .services.destination_concurrency import compute_destination_version_token
+except ImportError:
+    from services.destination_concurrency import compute_destination_version_token
 
 
 def _ensure_utc_datetime(value: Any) -> Any:
@@ -114,6 +119,7 @@ class DestinationOut(BaseModel):
     tips: str | None = None
     createdAt: datetime | None = Field(default=None, validation_alias="created_at")
     updatedAt: datetime | None = Field(default=None, validation_alias="updated_at")
+    versionToken: str | None = None
 
     @field_validator("highlights", "itinerary", mode="before")
     @classmethod
@@ -123,6 +129,12 @@ class DestinationOut(BaseModel):
         if isinstance(value, list):
             return [str(item) for item in value]
         return []
+
+    @model_validator(mode="after")
+    def populate_version_token(self) -> "DestinationOut":
+        if not self.versionToken:
+            self.versionToken = compute_destination_version_token(self)
+        return self
 
 
 class CategoryCountOut(BaseModel):
@@ -356,7 +368,9 @@ class DestinationCreateInput(_DestinationWriteBase):
 
 
 class DestinationUpdateInput(_DestinationWriteBase):
-    """Schema for updating an existing destination."""
+    """Schema for updating an existing destination with optional optimistic concurrency token."""
+
+    expectedVersion: str | None = Field(default=None, min_length=16, max_length=128)
 
 
 MAX_AI_MESSAGE_CHARS = 2000
@@ -645,3 +659,78 @@ class AdminUserAnalyticsOut(BaseModel):
     totalChatMessages: int
     engagementSummary: AdminUserEngagementSummaryOut
     notes: list[str]
+
+
+AIContentType = Literal[
+    "description",
+    "highlights",
+    "things_to_do",
+    "tips",
+    "improve_existing",
+    "all",
+]
+AIContentTone = Literal["informative", "professional", "friendly", "travel_editorial"]
+AIContentLength = Literal["short", "medium", "detailed"]
+
+MAX_ADMIN_AI_NOTES_CHARS = 1200
+
+
+class AdminAIContentGenerateRequest(BaseModel):
+    """Strict validated request for POST /api/admin/ai/content/generate."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    destinationId: int = Field(..., ge=1)
+    contentType: AIContentType
+    tone: AIContentTone = "informative"
+    length: AIContentLength = "medium"
+    factualNotes: str | None = Field(default=None, max_length=MAX_ADMIN_AI_NOTES_CHARS)
+
+    @field_validator("factualNotes")
+    @classmethod
+    def clean_factual_notes(cls, value: Any) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("factualNotes must be a string.")
+        cleaned = value.replace("\x00", "").strip()
+        if not cleaned:
+            return None
+        if len(cleaned) > MAX_ADMIN_AI_NOTES_CHARS:
+            raise ValueError(
+                f"factualNotes must be at most {MAX_ADMIN_AI_NOTES_CHARS} characters."
+            )
+        return cleaned
+
+
+class AdminAIGeneratedFieldsOut(BaseModel):
+    """Supported editable destination content fields returned by Admin AI Studio."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    description: str | None = None
+    highlights: list[str] | None = None
+    experiences: str | None = None
+    tips: str | None = None
+
+
+class AdminAIContentGenerateResponse(BaseModel):
+    """Structured review-ready AI draft response without automatic DB persistence."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    destinationId: int
+    destinationName: str
+    destinationUpdatedAt: UTCDatetime | None = None
+    destinationVersionToken: str | None = None
+    contentType: AIContentType
+    tone: AIContentTone
+    length: AIContentLength
+    generatedContent: AdminAIGeneratedFieldsOut
+    existingContent: AdminAIGeneratedFieldsOut
+    sourceFieldsUsed: list[str]
+    missingInformationWarnings: list[str]
+    validationStatus: Literal["valid", "valid_with_warnings"]
+    provider: str
+    model: str
+    draftNotice: str

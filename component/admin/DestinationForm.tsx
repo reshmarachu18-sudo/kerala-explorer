@@ -288,6 +288,8 @@ export default function DestinationForm({
       stay: stay.trim() || null,
       itinerary: itinerary.map((i) => i.trim()).filter(Boolean),
       tips: tips.trim() || null,
+      expectedVersion:
+        mode === "edit" ? (initialData?.versionToken ?? undefined) : undefined,
     };
 
     setIsSubmitting(true);

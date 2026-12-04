@@ -12,6 +12,7 @@ import {
   Users,
   History,
   BarChart3,
+  Sparkles,
   ExternalLink,
   Menu,
   X,
@@ -48,6 +49,15 @@ const navItems = [
     label: "User Analytics",
     href: "/admin/analytics/users",
     icon: BarChart3,
+    exact: false,
+  },
+];
+
+const aiToolNavItems = [
+  {
+    label: "AI Content Studio",
+    href: "/admin/ai-content",
+    icon: Sparkles,
     exact: false,
   },
 ];
@@ -127,6 +137,34 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
+
+          <div className="pt-4">
+            <p className="px-4 pb-2 text-[10px] font-semibold uppercase tracking-[2.2px] text-[#e8c37e]/80">
+              AI Tools
+            </p>
+            <div className="space-y-1.5">
+              {aiToolNavItems.map((item) => {
+                const Icon = item.icon;
+                const active = isNavActive(item.href, item.exact);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-[#A27C45] text-white shadow-sm"
+                        : "text-white/80 hover:bg-white/10 hover:text-[#e8c37e]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </nav>
       </div>
 

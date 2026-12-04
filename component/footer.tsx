@@ -330,6 +330,13 @@ export default function Footer() {
                 Terms of Use
               </Link>
 
+              <Link
+                href="/demo-admin"
+                className="inline-block py-0.5 font-medium text-[#14291c] transition-colors hover:text-[#A27C45]"
+              >
+                Explore Admin Demo
+              </Link>
+
             </div>
 
             <p className="text-xs text-gray-400">

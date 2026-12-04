@@ -36,6 +36,12 @@ try:
         optimise_image_to_webp,
         read_upload_bytes_limited,
     )
+    from ..services.destination_concurrency import (
+        atomic_update_destination_if_unchanged,
+        compute_destination_version_token,
+        load_destination_with_raw_snapshot,
+        utc_now_naive,
+    )
     from .utils import apply_destination_filters, fetch_category_counts
 except ImportError:
     from auth import AuthenticatedUser, require_admin
@@ -60,6 +66,12 @@ except ImportError:
         get_max_upload_bytes,
         optimise_image_to_webp,
         read_upload_bytes_limited,
+    )
+    from services.destination_concurrency import (
+        atomic_update_destination_if_unchanged,
+        compute_destination_version_token,
+        load_destination_with_raw_snapshot,
+        utc_now_naive,
     )
     from routers.utils import apply_destination_filters, fetch_category_counts
 
@@ -255,6 +267,7 @@ def create_admin_destination(
     canonical_category = _canonicalize_category(db, payload.category)
     fields = _payload_to_db_fields(payload, canonical_category)
     fields["slug"] = payload.slug
+    fields["updated_at"] = utc_now_naive()
 
     new_row = Destination(**fields)
     try:
@@ -285,12 +298,25 @@ def update_admin_destination(
     storage: DestinationImageStorage = Depends(get_image_storage),
     _admin: AuthenticatedUser = Depends(require_admin),
 ) -> DestinationOut:
-    row = db.query(Destination).filter(Destination.id == destination_id).first()
+    """Update an existing destination atomically with optimistic concurrency enforcement."""
+    row, baseline = load_destination_with_raw_snapshot(db, destination_id)
     if row is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Destination not found.",
         )
+
+    if payload.expectedVersion is not None:
+        current_version = compute_destination_version_token(row)
+        if payload.expectedVersion != current_version:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    "This destination was modified by another administrator or process. "
+                    "Reload the latest destination record before saving your changes."
+                ),
+            )
 
     target_slug = payload.slug if payload.slug is not None else row.slug
     if target_slug.lower() != row.slug.lower():
@@ -301,6 +327,7 @@ def update_admin_destination(
             .first()
         )
         if conflict is not None:
+            db.rollback()
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=f"A destination with slug '{target_slug}' already exists.",
@@ -310,13 +337,27 @@ def update_admin_destination(
     canonical_category = _canonicalize_category(db, payload.category)
     fields = _payload_to_db_fields(payload, canonical_category)
     fields["slug"] = target_slug
-
-    for key, value in fields.items():
-        setattr(row, key, value)
+    fields["updated_at"] = utc_now_naive()
 
     try:
+        updated_rows = atomic_update_destination_if_unchanged(
+            db,
+            destination_id=destination_id,
+            baseline=baseline,
+            new_fields=fields,
+        )
+        if updated_rows != 1:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    "Concurrent modification detected while saving this destination. "
+                    "Reload the latest record and verify changes before retrying."
+                ),
+            )
         db.commit()
-        db.refresh(row)
+    except HTTPException:
+        raise
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(
@@ -330,7 +371,14 @@ def update_admin_destination(
             detail="Unable to update destination.",
         ) from exc
 
-    return DestinationOut.model_validate(row)
+    db.expire_all()
+    updated_row = db.query(Destination).filter(Destination.id == destination_id).first()
+    if updated_row is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Destination not found.",
+        )
+    return DestinationOut.model_validate(updated_row)
 
 
 @router.delete("/destinations/{destination_id}", response_model=AdminDeleteOut)

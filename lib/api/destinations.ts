@@ -20,6 +20,7 @@ export interface Destination {
   tips: string | null;
   createdAt: string | null;
   updatedAt: string | null;
+  versionToken?: string | null;
 }
 
 export interface DestinationCategoryCount {
@@ -273,10 +274,22 @@ const SAFE_LOCAL_IMAGE_REGEX = /^\/[A-Za-z0-9._/-]+$/;
 const MANAGED_MEDIA_IMAGE_REGEX = /^\/media\/destinations\/[0-9a-f]{32}\.webp$/;
 const VALID_IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"];
 
+function isDisallowedFilesystemRef(value: string): boolean {
+  const lower = value.toLowerCase();
+  return (
+    lower.startsWith("file:") ||
+    /^[a-z]:[\\/]/i.test(value) ||
+    value.startsWith("\\\\")
+  );
+}
+
 export function validateDestinationImageRef(value: string): string | null {
   const trimmed = value.trim();
   if (!trimmed) return null;
   const lower = trimmed.toLowerCase();
+  if (isDisallowedFilesystemRef(trimmed)) {
+    return "Local filesystem paths and file:// URLs are not allowed in browser image fields.";
+  }
   if (
     lower.startsWith("javascript:") ||
     lower.startsWith("data:") ||
@@ -321,15 +334,26 @@ export function resolveDestinationImageSrc(
   fallback = "/munnar2.jpg"
 ): string {
   const trimmed = image?.trim();
-  if (!trimmed) return fallback;
-  if (trimmed.startsWith("/media/")) {
-    try {
-      return `${getApiBaseUrl()}${trimmed}`;
-    } catch {
+  if (!trimmed || isDisallowedFilesystemRef(trimmed)) return fallback;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//") && !trimmed.includes("\\")) {
+    if (trimmed.startsWith("/media/")) {
+      try {
+        return `${getApiBaseUrl()}${trimmed}`;
+      } catch {
+        return trimmed;
+      }
+    }
+    return trimmed;
+  }
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol === "http:" || url.protocol === "https:" || url.protocol === "blob:") {
       return trimmed;
     }
+  } catch {
+    // Reject relative Windows paths, malformed schemes, or non-web URIs cleanly.
   }
-  return trimmed;
+  return fallback;
 }
 
 export function isValidCoordinatePair(

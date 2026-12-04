@@ -10,6 +10,7 @@ try:
     from .database import Base, DATABASE_URL, _is_production_runtime, engine, get_db, is_sqlite_url
     from . import models  # noqa: F401
     from .routers.admin import router as admin_router
+    from .routers.admin_ai import router as admin_ai_router
     from .routers.admin_users import router as admin_users_router
     from .routers.ai import router as ai_router
     from .routers.auth_session import router as auth_session_router
@@ -21,6 +22,7 @@ except ImportError:
     from database import Base, DATABASE_URL, _is_production_runtime, engine, get_db, is_sqlite_url
     import models  # noqa: F401
     from routers.admin import router as admin_router
+    from routers.admin_ai import router as admin_ai_router
     from routers.admin_users import router as admin_users_router
     from routers.ai import router as ai_router
     from routers.auth_session import router as auth_session_router
@@ -86,6 +88,7 @@ _protected_session_deps = [Depends(track_verified_clerk_session)]
 app.include_router(auth_session_router)
 app.include_router(destinations_router, dependencies=_protected_session_deps)
 app.include_router(admin_router, dependencies=_protected_session_deps)
+app.include_router(admin_ai_router, dependencies=_protected_session_deps)
 app.include_router(admin_users_router, dependencies=_protected_session_deps)
 app.include_router(media_router)
 app.include_router(ai_router, dependencies=_protected_session_deps)
